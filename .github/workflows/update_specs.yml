@@ -1,0 +1,30 @@
+name: Weekly Vehicle Specs Auto-Update
+
+on:
+  schedule:
+    - cron: '0 2 * * 1' # 每週一台灣時間 10:00 (UTC 02:00) 自動執行
+  workflow_dispatch:    # 支援在 GitHub 網頁手動一鍵觸發
+
+permissions:
+  contents: write
+
+jobs:
+  update-specs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Dart SDK
+        uses: dart-lang/setup-dart@v1
+
+      - name: Fetch Open Data & Build Normalized Specs
+        run: dart scripts/build_vehicle_specs.dart --fetch-online
+
+      - name: Commit & Push Updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/vehicle_specs_1996_2026.json version.json
+          git diff --cached --quiet || git commit -m "chore(specs): weekly auto-update vehicle specs"
+          git push

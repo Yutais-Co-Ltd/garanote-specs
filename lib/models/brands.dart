@@ -1,0 +1,102 @@
+import 'enums.dart';
+
+/// 台灣市場（1996–2026）汽機車廠牌中英對照，依英文字母 A–Z 排序。
+class Brands {
+  static const other = '其他 Other';
+
+  static const _cars = <String>[
+    'Acura 謳歌',
+    'Alfa Romeo 愛快羅密歐',
+    'Aston Martin 奧斯頓·馬丁',
+    'Audi 奧迪',
+    'Bentley 賓利',
+    'BMW 寶馬',
+    'Buick 別克',
+    'BYD 比亞迪',
+    'Cadillac 凱迪拉克',
+    'Chevrolet 雪佛蘭',
+    'Chrysler 克萊斯勒',
+    'Citroën 雪鐵龍',
+    'CMC 中華汽車',
+    'Daihatsu 大發',
+    'Dodge 道奇',
+    'Ferrari 法拉利',
+    'Fiat 飛雅特',
+    'Ford 福特',
+    'Formosa 台塑',
+    'GMC',
+    'Honda 本田',
+    'Hyundai 現代',
+    'Infiniti 極致',
+    'Isuzu 五十鈴',
+    'Jaguar 捷豹',
+    'Jeep 吉普',
+    'KGM 雙龍 (SsangYong)',
+    'Kia 起亞',
+    'Lamborghini 藍寶堅尼',
+    'Land Rover 荒原路華',
+    'Lexus 凌志',
+    'Lincoln 林肯',
+    'Lotus 蓮花',
+    'Luxgen 納智捷',
+    'Maserati 瑪莎拉蒂',
+    'Mazda 馬自達',
+    'McLaren 麥拉倫',
+    'Mercedes-Benz 賓士',
+    'MG 名爵',
+    'MINI',
+    'Mitsubishi 三菱',
+    'Nissan 日產',
+    'Opel 歐寶',
+    'Peugeot 寶獅',
+    'Porsche 保時捷',
+    'Proton 寶騰',
+    'RAM',
+    'Renault 雷諾',
+    'Rolls-Royce 勞斯萊斯',
+    'Saab 紳寶',
+    'Skoda 斯柯達',
+    'Smart 司麥特',
+    'Subaru 速霸陸',
+    'Suzuki 鈴木',
+    'Tesla 特斯拉',
+    'Toyota 豐田',
+    'Volkswagen 福斯',
+    'Volvo 富豪',
+  ];
+
+  static const _motorcycles = <String>[
+    'Aeon 宏佳騰',
+    'Aprilia 艾普瑞利亞',
+    'Benelli 貝納利',
+    'BMW Motorrad 寶馬',
+    'CFMOTO 春風',
+    'Ducati 杜卡迪',
+    'eMOVING 中華電動二輪',
+    'Gogoro 睿能',
+    'Harley-Davidson 哈雷',
+    'Hartford 哈特佛',
+    'Honda 本田',
+    'Husqvarna  Husqvarna',
+    'Indian 印地安',
+    'Kawasaki 川崎',
+    'KTM',
+    'Kymco 光陽',
+    'MV Agusta 奧古斯塔',
+    'PGO 摩特動力',
+    'Piaggio 比雅久',
+    'Royal Enfield 皇家恩菲爾',
+    'Suzuki 鈴木',
+    'SYM 三陽',
+    'Triumph 凱旋',
+    'Vespa 偉士牌',
+    'Yamaha 山葉',
+  ];
+
+  /// 依車種回傳排序後的廠牌清單（不含「其他」）。
+  static List<String> of(VehicleType type) {
+    final list = [...(type == VehicleType.car ? _cars : _motorcycles)];
+    list.sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+    return list;
+  }
+}
