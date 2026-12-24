@@ -62,9 +62,9 @@ class VehicleSpecSyncService {
   static final instance = VehicleSpecSyncService._();
 
   static const versionUrl =
-      'https://raw.githubusercontent.com/Yutais-Co-Ltd/moto-helper-specs/main/version.json';
+      'https://raw.githubusercontent.com/Yutais-Co-Ltd/garanote-specs/main/version.json';
   static const catalogUrl =
-      'https://raw.githubusercontent.com/Yutais-Co-Ltd/moto-helper-specs/main/vehicle_specs_1996_2026.json';
+      'https://raw.githubusercontent.com/Yutais-Co-Ltd/garanote-specs/main/vehicle_specs_1996_2026.json';
 
   static const _bundledAssetPath = 'assets/vehicle_specs_1996_2026.json';
   static const _bundledSeedRevision = 11;
